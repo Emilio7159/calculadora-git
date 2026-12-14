@@ -35,7 +35,17 @@ def calcular():
         elif operacion == "Resta (-)":
             resultado = num1 - num2
             simbolo = "-"
+            
+        elif operacion == "Multiplicación (*)":
+            resultado = num1 * num2
+            simbolo = "*"
 
+        elif operacion == "División (/)":
+            if num2 == 0:
+                raise ValueError("No se puede dividir entre cero.")
+
+            resultado = num1 / num2
+            simbolo = "/"
         else:
             raise ValueError("Selecciona una operación.")
 
@@ -105,7 +115,9 @@ combo_operacion = ttk.Combobox(
     marco,
     values=[
         "Suma (+)",
-        "Resta (-)"
+        "Resta (-)",
+        "Multiplicación (*)",
+        "División (/)"
     ],
     state="readonly",
     font=("Arial", 10)
